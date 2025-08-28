@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Teste WebSocket</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+    .online { font-size: 2rem; color: green; }
+  </style>
+</head>
+<body>
+  <h1>👋 Bem-vindo ao Teste WebSocket</h1>
+  <p>Usuários online:</p>
+  <p class="online" id="onlineCount">0</p>
+
+  <script>
+    const wsProtocol = window.location.protocol === "https:" ? "wss:" : "ws:";
+    const ws = new WebSocket(`${wsProtocol}//${window.location.host}`);
+    ws.onmessage = (event) => {
+      const data = JSON.parse(event.data);
+      document.getElementById("onlineCount").textContent = data.online;
+    };
+  </script>
+</body>
+</html>
